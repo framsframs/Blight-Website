@@ -9,7 +9,7 @@ require("dotenv").config();
 
 const { guildLevel } = require("./utils/helpers");
 const { getLevelForExp } = require("./utils/helpers");
-//
+
 app.use(express.static("public"));
 
 async function getPlayerStats(identifier) {
