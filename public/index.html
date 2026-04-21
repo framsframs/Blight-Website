@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blight</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/Logo.png" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-6">
+            <h1 class="blight-text">Blight</h1>
+          </div>
+          <div class="col-6 text-end">
+            <img
+              src="assets/images/BlightLogo.png"
+              alt="BlightLogo.png"
+              width="96"
+              class="blight-logo img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+      <nav>
+        <button id="menu-toggle" class="drop-down">☰</button>
+        <ul class="nav-links">
+          <li class="nav-item">
+            <button
+              class="nav-link active-nav"
+              onclick="showPage('pageOne', this)"
+            >
+              pageOne
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="showPage('pageTwo', this)">
+              pageTwo
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="showPage('pageThree', this)">
+              pageThree
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="showPage('Members', this)">
+              Members
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content"></main>
+    <script src="js/main.js"></script>
+  </body>
+</html>

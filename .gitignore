@@ -1,0 +1,9 @@
+node_modules/
+public/css/bootstrap
+
+.env
+
+*.log
+.DS_Store
+dist/
+members.json

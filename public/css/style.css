@@ -1,0 +1,315 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald&family=Rubik+Glitch&display=swap");
+
+@font-face {
+  font-family: "Minecraftia";
+  src: url("../assets/fonts/Minecraftia.ttf");
+}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto+Mono:wght@400;700&display=swap");
+:root {
+  --BLACK: #000000;
+  --DARK_BLUE: #0000aa;
+  --DARK_GREEN: #00aa00;
+  --DARK_AQUA: #00aaaa;
+  --DARK_RED: #aa0000;
+  --DARK_PURPLE: #aa00aa;
+  --GOLD: #ffaa00;
+  --GRAY: #aaaaaa;
+  --DARK_GRAY: #555555;
+  --BLUE: #5555ff;
+  --GREEN: #55ff55;
+  --AQUA: #55ffff;
+  --RED: #ff5555;
+  --LIGHT_PURPLE: #ff55ff;
+  --YELLOW: #ffff55;
+  --WHITE: #ffffff;
+}
+.BLACK {
+  color: var(--BLACK);
+}
+.DARK_BLUE {
+  color: var(--DARK_BLUE);
+}
+.DARK_GREEN {
+  color: var(--DARK_GREEN);
+}
+.DARK_AQUA {
+  color: var(--DARK_AQUA);
+}
+.DARK_RED {
+  color: var(--DARK_RED);
+}
+.DARK_PURPLE {
+  color: var(--DARK_PURPLE);
+}
+.ORANGE {
+  color: var(--GOLD);
+}
+.GRAY {
+  color: var(--GRAY);
+}
+.DARK_GRAY {
+  color: var(--DARK_GRAY);
+}
+.BLUE {
+  color: var(--BLUE);
+}
+.GREEN {
+  color: var(--GREEN);
+}
+.AQUA {
+  color: var(--AQUA);
+}
+.RED {
+  color: var(--RED);
+}
+.LIGHT_PURPLE {
+  color: var(--LIGHT_PURPLE);
+}
+.YELLOW {
+  color: var(--YELLOW);
+}
+.WHITE {
+  color: var(--WHITE);
+}
+
+body {
+  text-align: center;
+  background: linear-gradient(45deg, #1e1b4b 0%, #0f172a 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+}
+h2 {
+  font-size: 1.5em;
+  text-align: center;
+}
+div {
+  color: #ffff;
+}
+p {
+  margin: 0;
+}
+header {
+  font-size: 2em;
+  padding: 5px;
+  border-bottom: 1px solid rgba(255, 153, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255, 153, 0, 0.4);
+}
+article {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  text-align: center;
+  padding: 5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+  height: 333px;
+  min-width: 400px;
+}
+.blight-text {
+  color: #f09d51;
+  font-size: 2em;
+  padding: 0px;
+  text-align: left;
+  font-family: Rubik Glitch;
+}
+.blight-logo {
+  max-height: 80px;
+  width: auto;
+  border-radius: 50%;
+}
+.drop-down {
+  background: none;
+  border: none;
+  color: #f8fafc;
+  font-size: 0.8em;
+}
+.nav-links {
+  display: none;
+  flex-direction: column;
+  list-style: none;
+  padding: 0px;
+  margin: 0px 0px 10px 0px;
+}
+.nav-links.active {
+  display: flex;
+  max-height: 300px;
+}
+@media (min-width: 768px) {
+  #menu-toggle {
+    display: none;
+  }
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+  }
+}
+.nav-link {
+  font-size: 0.5em;
+  padding: 0 0 6px;
+  margin: 2px 10px;
+  display: inline-block;
+  position: relative;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  background-image:
+    linear-gradient(90deg, #ffaa00, #ff5555), linear-gradient(#f8f7f9, #f8f7f9);
+  background-repeat: no-repeat;
+  background-size:
+    0% 100%,
+    100% 100%;
+
+  transition: background-size 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active-nav {
+  background-size:
+    100% 100%,
+    0% 100%;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  bottom: 0;
+  background: linear-gradient(90deg, #ffaa00, #ff5555);
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 0.25s ease-out;
+  border-radius: 2px;
+}
+.nav-link.active-nav::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+.nav-link:focus,
+.nav-link:active {
+  color: #ffffff;
+}
+
+.player-card {
+  width: 100%;
+  max-width: 300px;
+  margin: 0;
+  background-color: #54458020;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  outline: 1px solid #000000;
+  border: 1px solid rgba(255, 153, 0, 0.5);
+  box-shadow: 0 0 20px rgba(255, 153, 0, 0.4);
+}
+.MVP_PLUS_PLUS_NONE,
+.MVP_PLUS_PLUS_GOLD {
+  color: var(--GOLD);
+  font-size: 1em;
+}
+
+.VIP_PLUS,
+.VIP {
+  color: var(--GREEN);
+  font-size: 1em;
+}
+
+.MVP_PLUS_PLUS_AQUA,
+.MVP_PLUS,
+.MVP {
+  color: var(--AQUA);
+  font-size: 1em;
+}
+.guild-rank {
+  font-size: 0.7em;
+  color: var(--DARK_AQUA);
+}
+
+.stats-title,
+.name-skin {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 12px;
+  padding: 5px;
+  margin: 5px;
+  font-size: 1.2em;
+  font-family: "Minecraftia", sans-serif;
+}
+figcaption {
+  flex: 1;
+  text-align: left;
+}
+.stats-title {
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: #54458020;
+  justify-content: space-between;
+  flex-direction: column;
+  min-width: 150px;
+  font-size: 0.9em;
+  width: 100%;
+  box-sizing: border-box;
+}
+.stats-title p {
+  background: linear-gradient(
+    90deg,
+    rgba(84, 69, 128, 0.28),
+    rgba(255, 166, 0, 0.12)
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  margin: 5px 0;
+  padding: 0 7px;
+  width: 100%;
+}
+.stats-title .stat-number {
+  margin-left: 0.5rem;
+  white-space: nowrap;
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: rgb(255, 166, 0);
+}
+.player-skin {
+  border-radius: 10px;
+  margin-right: 0.5em;
+}
+.stat-number {
+  color: rgb(255, 166, 0);
+}
+.members-list-title {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    rgba(84, 69, 128, 1),
+    rgba(255, 166, 0, 1)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 5px;
+  text-align: center;
+  font-size: 3.5em;
+}
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 300px));
+  gap: 20px;
+  padding-bottom: 50px;
+  justify-content: center;
+  justify-items: center;
+  border-bottom: 1px solid rgba(255, 153, 0, 0.8);
+  box-shadow: 0 14px 12px -5px rgba(255, 153, 0, 0.25);
+}
