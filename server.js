@@ -4,6 +4,7 @@ const path = require("path");
 const port = 3000;
 const { writeFile } = require("fs").promises;
 const { readFile } = require("fs").promises;
+const { mkdir } = require("fs").promises;
 
 require("dotenv").config();
 
@@ -11,6 +12,24 @@ const { guildLevel } = require("./utils/helpers");
 const { getLevelForExp } = require("./utils/helpers");
 
 app.use(express.static("public"));
+
+async function parseResponses(response) {
+  if (response.ok) return await response.json();
+
+  let message = "API Error";
+  switch (response.status) {
+    case 404:
+      message = "404 not found";
+      break;
+    case 429:
+      message = "Rate limit exceeded";
+      break;
+    case 500:
+      message = "Server error";
+      break;
+  }
+  throw new Error(message);
+}
 
 async function getPlayerStats(identifier) {
   if (identifier.length !== 36 && identifier.length !== 32) {
@@ -22,7 +41,7 @@ async function getPlayerStats(identifier) {
       "API-Key": process.env.API_KEY_TEMP,
     },
   });
-  const data = await response.json();
+  const data = await parseResponses(response);
   return data;
 }
 async function getGuildStats(name) {
@@ -32,17 +51,14 @@ async function getGuildStats(name) {
       "API-Key": process.env.API_KEY_TEMP,
     },
   });
-  const data = await response.json();
+  const data = await parseResponses(response);
   return data;
 }
 async function getUUID(username) {
   const response = await fetch(
     `https://api.mojang.com/users/profiles/minecraft/${username}`,
   );
-  if (!response.ok || response.status === 204) {
-    throw new Error("API Error");
-  }
-  const data = await response.json();
+  const data = await parseResponses(response);
   return data["id"];
 }
 
@@ -50,10 +66,7 @@ async function getUsername(UUID) {
   const response = await fetch(
     `https://sessionserver.mojang.com/session/minecraft/profile/${UUID}`,
   );
-  if (!response.ok || response.status === 204) {
-    throw new Error("API Error");
-  }
-  const data = await response.json();
+  const data = await parseResponses(response);
   return data["name"];
 }
 
@@ -67,10 +80,14 @@ async function updateMemberList(guild) {
       },
     },
   );
-  if (!response.ok || response.status === 204) {
-    throw new Error("API Error");
+  let data;
+  try {
+    data = await parseResponses(response);
+  } catch (err) {
+    console.error("Error: ", err);
+    error;
   }
-  const data = await response.json();
+
   const membersRaw = data.guild.members;
   const members = {
     "Guild Master": {},
@@ -81,7 +98,14 @@ async function updateMemberList(guild) {
     Aerial: {},
   };
   for (let i = 0; i < membersRaw.length; i++) {
-    const hypixelData = await getPlayerStats(membersRaw[i].uuid);
+    let hypixelData;
+    try {
+      hypixelData = await getPlayerStats(membersRaw[i].uuid);
+    } catch (err) {
+      console.error("Error: ", err);
+      return;
+    }
+
     const weeklyGexp = Object.values(membersRaw[i].expHistory).reduce(
       (accumulator, current) => accumulator + current,
       0,
@@ -129,6 +153,7 @@ async function updateMemberList(guild) {
 
   try {
     const string = JSON.stringify(members, null, 4);
+    await mkdir("./data/", { recursive: true });
     await writeFile("./data/members.json", string, "utf8");
     console.log("Member list updated");
   } catch (err) {
@@ -176,12 +201,4 @@ app.get("/api/members", async (request, response) => {
 app.listen(port, () => {
   console.log(`http://localhost:${port}`);
   console.log(`API Key used = ${process.env.API_KEY_TEMP}`);
-  const timestamp = 1660918731923;
-  const date = new Date(timestamp);
-  const formattedDate = date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-  console.log(formattedDate);
 });

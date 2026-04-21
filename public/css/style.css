@@ -92,19 +92,6 @@ p {
 header {
   font-size: 2em;
   padding: 5px;
-  border-bottom: 1px solid rgba(255, 153, 0, 0.8);
-  box-shadow: 0 0 20px rgba(255, 153, 0, 0.4);
-}
-article {
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-  text-align: center;
-  padding: 5px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  font-weight: bold;
-  height: 333px;
-  min-width: 400px;
 }
 .blight-text {
   color: #f09d51;
@@ -121,27 +108,56 @@ article {
 .drop-down {
   background: none;
   border: none;
-  color: #f8fafc;
+  color: #d39521;
   font-size: 0.8em;
+  text-align: left;
+  transition: font-size 0.3s;
+}
+.drop-down.active {
+  background: linear-gradient(#dba42c, #433fac);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.3em;
 }
 .nav-links {
-  display: none;
+  display: flex;
   flex-direction: column;
   list-style: none;
-  padding: 0px;
-  margin: 0px 0px 10px 0px;
+  padding: 0;
+  margin: 0 0 10px 0;
+
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
+
 .nav-links.active {
-  display: flex;
   max-height: 300px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
-@media (min-width: 768px) {
+@media (min-width: 450px) {
   #menu-toggle {
     display: none;
   }
+
   .nav-links {
-    display: flex;
     flex-direction: row;
+    max-height: none;
+    opacity: 1;
+    transform: none;
+    overflow: visible;
+    pointer-events: auto;
+    transition: none;
   }
 }
 .nav-link {
@@ -171,6 +187,11 @@ article {
     100% 100%,
     0% 100%;
 }
+nav {
+  display: flex;
+  border-bottom: 2px solid rgba(168, 85, 247, 0.6);
+  box-shadow: 0 8px 8px -6px rgba(116, 57, 211, 0.5);
+}
 .nav-link::after {
   content: "";
   position: absolute;
@@ -181,7 +202,7 @@ article {
   background: linear-gradient(90deg, #ffaa00, #ff5555);
   transform-origin: center;
   transform: scaleX(0);
-  transition: transform 0.25s ease-out;
+  transition: transform 0.3s ease;
   border-radius: 2px;
 }
 .nav-link.active-nav::after,
@@ -194,8 +215,17 @@ article {
 }
 
 .player-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  text-align: center;
+  padding: 5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
   width: 100%;
-  max-width: 300px;
+  width: 400px;
+  height: 320px;
   margin: 0;
   background-color: #54458020;
   border-radius: 12px;
@@ -203,6 +233,17 @@ article {
   outline: 1px solid #000000;
   border: 1px solid rgba(255, 153, 0, 0.5);
   box-shadow: 0 0 20px rgba(255, 153, 0, 0.4);
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    border 0.5s ease,
+    box-shadow 0.5s ease;
+}
+.player-card:hover {
+  z-index: 9999;
+  transform: scale(1.2);
+  border: 1px solid rgba(132, 0, 255, 0.5);
+  box-shadow: 0 0 20px rgba(132, 0, 255, 0.4);
 }
 .MVP_PLUS_PLUS_NONE,
 .MVP_PLUS_PLUS_GOLD {
@@ -213,6 +254,11 @@ article {
 .VIP_PLUS,
 .VIP {
   color: var(--GREEN);
+  font-size: 1em;
+}
+
+.NONE {
+  color: var(--GRAY);
   font-size: 1em;
 }
 
@@ -295,6 +341,7 @@ figcaption {
     rgba(84, 69, 128, 1),
     rgba(255, 166, 0, 1)
   );
+  width: fit-content;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -307,9 +354,9 @@ figcaption {
   flex-wrap: wrap;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 300px));
   gap: 20px;
-  padding-bottom: 50px;
+  padding: 30px;
   justify-content: center;
   justify-items: center;
-  border-bottom: 1px solid rgba(255, 153, 0, 0.8);
-  box-shadow: 0 14px 12px -5px rgba(255, 153, 0, 0.25);
+  border-bottom: 2px solid rgba(168, 85, 247, 0.6);
+  box-shadow: 0 8px 8px -5px rgba(116, 57, 211, 0.5);
 }
