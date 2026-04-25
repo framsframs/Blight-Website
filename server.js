@@ -81,12 +81,7 @@ async function updateMemberList(guild) {
     },
   );
   let data;
-  try {
-    data = await parseResponses(response);
-  } catch (err) {
-    console.error("Error: ", err);
-    error;
-  }
+  data = await parseResponses(response);
 
   const membersRaw = data.guild.members;
   const members = {
