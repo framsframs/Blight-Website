@@ -24,6 +24,34 @@ toggleButton.addEventListener("click", () => {
   toggleButton.classList.toggle("active");
 });
 
+window.addEventListener("popstate", renderPage);
+window.addEventListener("load", renderPage);
+
+async function renderPage() {
+  const path = window.location.pathname;
+  const pathRaw = path.replace(/\//g, "");
+  UI.main.innerHTML = "";
+  document
+    .querySelectorAll(".nav-link")
+    .forEach((btn) => btn.classList.remove("active-nav"));
+  document.getElementById(pathRaw).classList.add("active-nav");
+  document.title = "Blight";
+
+  if (path == "/members") {
+    await updateMembersList();
+    loadMembersPage();
+    document.title = "Blight Members";
+  }
+
+  console.log(`Switched to ${pathRaw}`);
+}
+
+async function showPage(pageType) {
+  history.pushState({ page: 1 }, "", `/${pageType.toLowerCase()}`);
+
+  await renderPage();
+}
+
 function createPlayerCard(data) {
   const name = data.displayName;
   const uuid = data.uuid;
@@ -125,19 +153,6 @@ function loadMembersPage() {
   Object.entries(membersListData).forEach(([rank, members]) => {
     document.getElementById(rank).innerHTML = members.join("");
   });
-}
-
-async function showPage(pageType, buttonElement) {
-  document
-    .querySelectorAll(".nav-link")
-    .forEach((btn) => btn.classList.remove("active-nav"));
-  buttonElement.classList.add("active-nav");
-  UI.main.innerHTML = "";
-  if (pageType == "Members") {
-    await updateMembersList();
-    loadMembersPage();
-  }
-  console.log(`Switched to ${pageType}`);
 }
 
 async function fetchStats(guild) {

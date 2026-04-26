@@ -11,7 +11,7 @@ require("dotenv").config();
 const { guildLevel } = require("./utils/helpers");
 const { getLevelForExp } = require("./utils/helpers");
 
-app.use(express.static("public"));
+const validPages = ["/members", "/home", "/pageTwo", "/pageThree"];
 
 async function parseResponses(response) {
   if (response.ok) return await response.json();
@@ -172,6 +172,7 @@ app.get("/api/stats/:guildName", async (request, response) => {
     return response.status(500).json({ error: "Failed to fetch guild stats" });
   }
 });
+
 app.get("/test", async (request, response) => {
   try {
     await updateMemberList("Blight");
@@ -181,6 +182,7 @@ app.get("/test", async (request, response) => {
     response.status(500).send("Member list update unsuccessful");
   }
 });
+
 app.get("/api/members", async (request, response) => {
   try {
     const string = await readFile("./data/members.json", "utf8");
@@ -192,6 +194,20 @@ app.get("/api/members", async (request, response) => {
     response.status(500).send("Member list retrieval error");
   }
 });
+
+// Redirect empty path to the main page
+app.get("/", (request, response) => {
+  console.log("Redirected user to home");
+  response.redirect(301, "/home");
+});
+
+// Redirect nav buttons to index.html
+app.get(validPages, (req, res) => {
+  res.sendFile(path.resolve(__dirname, "public", "index.html"));
+});
+
+app.use(express.static("public"));
+
 // SERVER START
 app.listen(port, () => {
   console.log(`http://localhost:${port}`);
